@@ -1,0 +1,464 @@
+{% extends "@components/base/base.twig" %} {% set title = "16.0_my-account" %}
+{% set isLoggedIn = true %}{% block main %}
+
+<section class="myAccount pt-8 mb-xxl-30 mb-lg-20 mb-15">
+  <div class="container">
+    <h1 class="h2 mb-8">Můj účet</h1>
+
+    {# OSOBNÍ ÚDAJE #}
+    <div class="myAccount__card">
+      <div class="myAccount__head">
+        <h2 class="h3">Osobní údaje</h2>
+
+        <button
+          type="button"
+          class="myAccount__button myAccount__button--outline"
+          data-bs-toggle="modal"
+          data-bs-target="#editProfileModal"
+        >
+          <i class="myAccount__icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4L16.5 3.5Z" />
+            </svg>
+          </i>
+          Upravit údaje
+        </button>
+      </div>
+
+      <dl class="myAccount__details">
+        <div class="myAccount__detail">
+          <dt>Jméno</dt>
+          <dd>David</dd>
+        </div>
+        <div class="myAccount__detail">
+          <dt>Příjmení</dt>
+          <dd>Novák</dd>
+        </div>
+        <div class="myAccount__detail">
+          <dt>E-mail</dt>
+          <dd>dav id.novak@email.cz</dd>
+        </div>
+        <div class="myAccount__detail">
+          <dt>Telefon</dt>
+          <dd>+420 777 123 456</dd>
+        </div>
+      </dl>
+    </div>
+
+    {# MOJI HRÁČI #}
+    <div class="myAccount__card">
+      <div class="myAccount__head">
+        <h2 class="h3">Moji hráči</h2>
+
+        <button
+          type="button"
+          class="myAccount__button myAccount__button--primary"
+          data-bs-toggle="modal"
+          data-bs-target="#addPlayerModal"
+        >
+          <span class="myAccount__plus" aria-hidden="true">+</span>
+          Přidat hráče
+        </button>
+      </div>
+
+      <div class="myAccount__tableScroll">
+        <table class="myAccount__table">
+          <thead>
+            <tr>
+              <th scope="col">Jméno a příjmení</th>
+              <th scope="col">Klub</th>
+              <th scope="col">Datum narození</th>
+              <th scope="col">Pozice</th>
+              <th scope="col"><span class="visually-hidden">Akce</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold">Adam Novák</td>
+              <td>SHS Hockey</td>
+              <td>23. 1. 2018</td>
+              <td>Útočník</td>
+              <td class="myAccount__actions">
+                <button
+                  type="button"
+                  class="myAccount__button myAccount__button--outline"
+                  data-bs-toggle="modal"
+                  data-bs-target="#removePlayerModal"
+                  data-player-name="Adam Novák"
+                >
+                  <i class="myAccount__icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 10v7M14 10v7"
+                      />
+                    </svg>
+                  </i>
+                  Smazat
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Petr Novák</td>
+              <td>HC Zlín</td>
+              <td>12. 6. 2016</td>
+              <td>Obránce</td>
+              <td class="myAccount__actions">
+                <button
+                  type="button"
+                  class="myAccount__button myAccount__button--outline"
+                  data-bs-toggle="modal"
+                  data-bs-target="#removePlayerModal"
+                  data-player-name="Petr Novák"
+                >
+                  <i class="myAccount__icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 10v7M14 10v7"
+                      />
+                    </svg>
+                  </i>
+                  Smazat
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {# MOJE OBJEDNÁVKY #}
+    <div class="myAccount__card">
+      <div class="myAccount__head">
+        <h2 class="h3">Moje objednávky</h2>
+      </div>
+
+      <div class="myAccount__tableScroll">
+        <table class="myAccount__table">
+          <thead>
+            <tr>
+              <th scope="col">Číslo objednávky</th>
+              <th scope="col">Datum objednávky</th>
+              <th scope="col">Název akce / zboží</th>
+              <th scope="col">Hráč</th>
+              <th scope="col">Cena</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#2026-0158</td>
+              <td>4. 10. 2026</td>
+              <td>
+                <div class="myAccount__orderTitle">SHS Hockey Skills Camp</div>
+                <div class="myAccount__orderMeta">
+                  Datum konání: 24. 10. 2026
+                </div>
+              </td>
+              <td>Adam Novák</td>
+              <td>1 800 Kč</td>
+            </tr>
+            <tr>
+              <td>#2026-0124</td>
+              <td>12. 8. 2026</td>
+              <td>
+                <div class="myAccount__orderTitle">Letní kemp Zlín</div>
+                <div class="myAccount__orderMeta">
+                  Datum konání: 17. 8. 2026
+                </div>
+              </td>
+              <td>Petr Novák</td>
+              <td>2 200 Kč</td>
+            </tr>
+            <tr>
+              <td>#2026-0098</td>
+              <td>3. 5. 2026</td>
+              <td>
+                <div class="myAccount__orderTitle">Tréninkový blok</div>
+                <div class="myAccount__orderMeta">
+                  Datum konání: 15. 5. 2026
+                </div>
+              </td>
+              <td>Adam Novák</td>
+              <td>1 500 Kč</td>
+            </tr>
+            <tr>
+              <td>#2026-0061</td>
+              <td>14. 2. 2026</td>
+              <td>
+                <div class="myAccount__orderTitle">Individuální trénink</div>
+                <div class="myAccount__orderMeta">
+                  Datum konání: 21. 2. 2026
+                </div>
+              </td>
+              <td>Adam Novák</td>
+              <td>800 Kč</td>
+            </tr>
+            <tr>
+              <td>#2026-0045</td>
+              <td>6. 1. 2026</td>
+              <td>
+                <div class="myAccount__orderTitle">
+                  Tréninkový dres SHS Hockey
+                </div>
+                <div class="myAccount__orderMeta">Velikost: 140</div>
+              </td>
+              <td>Adam Novák</td>
+              <td>950 Kč</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# MODAL: UPRAVIT ÚDAJE #}
+<div
+  class="modal fade"
+  id="editProfileModal"
+  tabindex="-1"
+  aria-labelledby="editProfileModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content myAccount__modal">
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="editProfileModalLabel">
+          Upravit osobní údaje
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Zavřít"
+        ></button>
+      </div>
+      <form action="#" method="post">
+        <div class="modal-body">
+          <div class="mb-4">
+            <label class="form-label" for="accountFirstName">Jméno</label>
+            <input
+              class="form-control"
+              type="text"
+              id="accountFirstName"
+              name="firstName"
+              value="David"
+              required
+            />
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="accountLastName">Příjmení</label>
+            <input
+              class="form-control"
+              type="text"
+              id="accountLastName"
+              name="lastName"
+              value="Novák"
+              required
+            />
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="accountEmail">E-mail</label>
+            <input
+              class="form-control"
+              type="email"
+              id="accountEmail"
+              name="email"
+              value="david.novak@email.cz"
+              required
+            />
+          </div>
+          <div>
+            <label class="form-label" for="accountPhone">Telefon</label>
+            <input
+              class="form-control"
+              type="tel"
+              id="accountPhone"
+              name="phone"
+              value="+420 777 123 456"
+              required
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="button-secondary button-lg"
+            data-bs-dismiss="modal"
+          >
+            Zrušit
+          </button>
+          <button type="submit" class="button-primary button-lg">
+            Uložit změny
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{# MODAL: PŘIDAT HRÁČE #}
+<div
+  class="modal fade"
+  id="addPlayerModal"
+  tabindex="-1"
+  aria-labelledby="addPlayerModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content myAccount__modal">
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="addPlayerModalLabel">Přidat hráče</h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Zavřít"
+        ></button>
+      </div>
+      <form action="#" method="post">
+        <div class="modal-body">
+          <div class="row gy-4">
+            <div class="col-sm-6">
+              <label class="form-label" for="playerFirstName">Jméno</label>
+              <input
+                class="form-control"
+                type="text"
+                id="playerFirstName"
+                name="firstName"
+                placeholder="Vyplňte"
+                required
+              />
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="playerLastName">Příjmení</label>
+              <input
+                class="form-control"
+                type="text"
+                id="playerLastName"
+                name="lastName"
+                placeholder="Vyplňte"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="playerClub">Klub</label>
+              <input
+                class="form-control"
+                type="text"
+                id="playerClub"
+                name="club"
+                placeholder="Vyplňte"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="playerBirthDate">
+                Datum narození
+              </label>
+              <input
+                class="form-control"
+                type="date"
+                id="playerBirthDate"
+                name="birthDate"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="playerPosition">Pozice</label>
+              <select
+                class="js-select"
+                id="playerPosition"
+                name="position"
+                required
+              >
+                <option value="" selected disabled>Vyberte pozici</option>
+                <option value="forward">Útočník</option>
+                <option value="defender">Obránce</option>
+                <option value="goalkeeper">Brankář</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="button-secondary button-lg"
+            data-bs-dismiss="modal"
+          >
+            Zrušit
+          </button>
+          <button type="submit" class="button-primary button-lg">
+            Přidat hráče
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{# MODAL: SMAZAT HRÁČE #}
+<div
+  class="modal fade"
+  id="removePlayerModal"
+  tabindex="-1"
+  aria-labelledby="removePlayerModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content myAccount__modal">
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="removePlayerModalLabel">Smazat hráče</h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Zavřít"
+        ></button>
+      </div>
+      <form action="#" method="post">
+        <div class="modal-body">
+          <p>
+            Opravdu chcete odstranit hráče
+            <strong class="js-remove-player-name"></strong>?
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="button-secondary button-lg"
+            data-bs-dismiss="modal"
+          >
+            Zrušit
+          </button>
+          <button type="submit" class="button-primary button-lg">
+            Smazat hráče
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% include "@components/footer-projects/footer-projects.twig" %} {% endblock %}

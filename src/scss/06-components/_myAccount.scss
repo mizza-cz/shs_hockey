@@ -1,0 +1,252 @@
+.myAccount {
+  &__card {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #fff;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 8px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    @include media-breakpoint-down(md) {
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    h2 {
+      margin: 0;
+    }
+
+    @include media-breakpoint-down(sm) {
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &--primary {
+      background: var(--color-primary);
+      color: #fff;
+
+      &:hover {
+        background: var(--color-brand-700);
+        color: #fff;
+      }
+    }
+
+    &--outline {
+      background: #fff;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+
+      &:hover {
+        background: var(--color-primary);
+        color: #fff;
+      }
+    }
+
+    @include media-breakpoint-down(sm) {
+      padding: 8px 12px;
+      min-height: 40px;
+      font-size: 13px;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__plus {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 24px;
+    margin: 0;
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: 1fr;
+      row-gap: 16px;
+    }
+  }
+
+  &__detail {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 16px;
+    min-width: 0;
+
+    dt {
+      color: var(--color-gray-600);
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @include media-breakpoint-down(sm) {
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 12px;
+      font-size: 14px;
+    }
+  }
+
+  &__tableScroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 760px;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 24px;
+
+    thead {
+      background: var(--color-gray-100);
+    }
+
+    th {
+      padding: 14px 20px;
+      color: var(--color-gray-600);
+      font-weight: 400;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 20px;
+      vertical-align: middle;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--color-gray-300);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr {
+      transition: background 0.2s;
+
+      &:hover {
+        background: var(--color-gray-100);
+      }
+    }
+
+    @include media-breakpoint-down(lg) {
+      font-size: 14px;
+      line-height: 22px;
+
+      th,
+      td {
+        padding: 12px 16px;
+      }
+    }
+  }
+
+  &__actions {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+
+    .myAccount__button {
+      min-height: 38px;
+      padding: 6px 12px;
+    }
+  }
+
+  &__orderTitle {
+    font-weight: 500;
+  }
+
+  &__orderMeta {
+    margin-top: 4px;
+    color: var(--color-gray-600);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  &__modal {
+    border: 0;
+    border-radius: 8px;
+
+    .modal-header,
+    .modal-footer {
+      padding: 20px 24px;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-footer {
+      gap: 12px;
+
+      > * {
+        margin: 0;
+      }
+    }
+
+    @include media-breakpoint-down(sm) {
+      .modal-header,
+      .modal-footer,
+      .modal-body {
+        padding: 16px;
+      }
+    }
+  }
+}

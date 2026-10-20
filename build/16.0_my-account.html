@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="cs-CZ">
+
+<head>
+	<meta charset="utf-8" />
+	<title>16.0_my-account - SHS Hockey</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+	<meta name="format-detection" content="telephone=no" />
+
+	<!--****** Favicon ******-->
+	<link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+	<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+	<link rel="shortcut icon" href="favicon/favicon.ico" />
+	<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+	<link rel="manifest" href="favicon/site.webmanifest" />
+
+	<!--****** Styles  ******-->
+
+	<link rel="stylesheet" href="css/cookie-consent.css" />
+	<link rel="preload" href="css/styles.css" as="style" />
+	<link rel="stylesheet" media="screen, handheld" href="css/styles.css" />
+	<link rel="stylesheet" media="print" href="css/prints.css" />
+	<!--****** Styles  ******-->
+
+	<!--****** Scripts  ******-->
+	<link rel="preload" href="https://code.jquery.com/jquery-3.6.0.min.js" as="script" crossorigin />
+	<link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" as="script" crossorigin />
+	<link rel="preload" href="js/scripts.js" as="script" />
+	<!-- ****** scripts ****** -->
+</head>
+
+<body>
+	<div class="base">
+		<div id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Oznámení" tabindex="-1">
+			<div class="popup__body">
+				<a href="#" class="popup__link" target="_blank" rel="noreferrer noopener">
+					<img src="images/content/videoFrame.jpg" alt="" class="popup__image" />
+				</a>
+				<button type="button" class="popup__close button-primary" aria-label="Zavřít">
+					Zavřít
+				</button>
+			</div>
+		</div>
+		<header class="header">
+			<div class="container">
+				<div class="header__inner">
+					<a href="/" class="header__logo">
+						<img src="images/content/logo.png" alt="logo" />
+					</a>
+					<nav class="collapse navbar-collapse" id="navbarNavDropdown">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="#">Články</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">O nás</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">Tréninkové programy</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">Utkání a turnaje</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">Trenéři</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">E-shop</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="#">Kontakt</a>
+							</li>
+						</ul>
+					</nav>
+					<div class="d-flex gap-4 align-items-center">
+						<div class="d-xl-flex d-none gap-4 align-items-center">
+							<a href="#" class="header-social" target="_blank">
+								<img src="images/ico/fb.svg" alt="facebook" />
+							</a>
+							<a href="#" class="header-social" target="_blank">
+								<img src="images/ico/insta.svg" alt="instagram" />
+							</a>
+						</div>
+
+						<div class="d-flex gap-2 align-items-center">
+							<a href="16.0_my-account.html" class="button-secondary" aria-current="page">
+								<img src="images/ico/user.svg" alt="" />
+								<span class="d-sm-block d-none">Můj účet</span>
+							</a>
+
+							<a href="#" class="button-secondary header__logout" aria-label="Odhlásit se" title="Odhlásit se">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+									<path d="m16 17 5-5-5-5" />
+									<path d="M21 12H9" />
+								</svg>
+							</a>
+						</div>
+
+						<button class="c-header__opener js-header__opener" type="button">
+							<span></span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main class="main" aria-label="Hlavní obsah">
+
+			<section class="myAccount pt-8 mb-xxl-30 mb-lg-20 mb-15">
+				<div class="container">
+					<h1 class="h2 mb-8">Můj účet</h1>
+
+					<div class="myAccount__card">
+						<div class="myAccount__head">
+							<h2 class="h3">Osobní údaje</h2>
+
+							<button type="button" class="myAccount__button myAccount__button--outline" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+								<i class="myAccount__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M12 20h9" />
+										<path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4L16.5 3.5Z" />
+									</svg>
+								</i>
+								Upravit údaje
+							</button>
+						</div>
+
+						<dl class="myAccount__details">
+							<div class="myAccount__detail">
+								<dt>Jméno</dt>
+								<dd>David</dd>
+							</div>
+							<div class="myAccount__detail">
+								<dt>Příjmení</dt>
+								<dd>Novák</dd>
+							</div>
+							<div class="myAccount__detail">
+								<dt>E-mail</dt>
+								<dd>dav id.novak@email.cz</dd>
+							</div>
+							<div class="myAccount__detail">
+								<dt>Telefon</dt>
+								<dd>+420 777 123 456</dd>
+							</div>
+						</dl>
+					</div>
+
+					<div class="myAccount__card">
+						<div class="myAccount__head">
+							<h2 class="h3">Moji hráči</h2>
+
+							<button type="button" class="myAccount__button myAccount__button--primary" data-bs-toggle="modal" data-bs-target="#addPlayerModal">
+								<span class="myAccount__plus" aria-hidden="true">+</span>
+								Přidat hráče
+							</button>
+						</div>
+
+						<div class="myAccount__tableScroll">
+							<table class="myAccount__table">
+								<thead>
+									<tr>
+										<th scope="col">Jméno a příjmení</th>
+										<th scope="col">Klub</th>
+										<th scope="col">Datum narození</th>
+										<th scope="col">Pozice</th>
+										<th scope="col"><span class="visually-hidden">Akce</span></th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="fw-bold">Adam Novák</td>
+										<td>SHS Hockey</td>
+										<td>23. 1. 2018</td>
+										<td>Útočník</td>
+										<td class="myAccount__actions">
+											<button type="button" class="myAccount__button myAccount__button--outline" data-bs-toggle="modal" data-bs-target="#removePlayerModal" data-player-name="Adam Novák">
+												<i class="myAccount__icon" aria-hidden="true">
+													<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+														<path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 10v7M14 10v7" />
+													</svg>
+												</i>
+												Smazat
+											</button>
+										</td>
+									</tr>
+									<tr>
+										<td class="fw-bold">Petr Novák</td>
+										<td>HC Zlín</td>
+										<td>12. 6. 2016</td>
+										<td>Obránce</td>
+										<td class="myAccount__actions">
+											<button type="button" class="myAccount__button myAccount__button--outline" data-bs-toggle="modal" data-bs-target="#removePlayerModal" data-player-name="Petr Novák">
+												<i class="myAccount__icon" aria-hidden="true">
+													<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+														<path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 10v7M14 10v7" />
+													</svg>
+												</i>
+												Smazat
+											</button>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+					<div class="myAccount__card">
+						<div class="myAccount__head">
+							<h2 class="h3">Moje objednávky</h2>
+						</div>
+
+						<div class="myAccount__tableScroll">
+							<table class="myAccount__table">
+								<thead>
+									<tr>
+										<th scope="col">Číslo objednávky</th>
+										<th scope="col">Datum objednávky</th>
+										<th scope="col">Název akce / zboží</th>
+										<th scope="col">Hráč</th>
+										<th scope="col">Cena</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>#2026-0158</td>
+										<td>4. 10. 2026</td>
+										<td>
+											<div class="myAccount__orderTitle">SHS Hockey Skills Camp</div>
+											<div class="myAccount__orderMeta">
+												Datum konání: 24. 10. 2026
+											</div>
+										</td>
+										<td>Adam Novák</td>
+										<td>1 800 Kč</td>
+									</tr>
+									<tr>
+										<td>#2026-0124</td>
+										<td>12. 8. 2026</td>
+										<td>
+											<div class="myAccount__orderTitle">Letní kemp Zlín</div>
+											<div class="myAccount__orderMeta">
+												Datum konání: 17. 8. 2026
+											</div>
+										</td>
+										<td>Petr Novák</td>
+										<td>2 200 Kč</td>
+									</tr>
+									<tr>
+										<td>#2026-0098</td>
+										<td>3. 5. 2026</td>
+										<td>
+											<div class="myAccount__orderTitle">Tréninkový blok</div>
+											<div class="myAccount__orderMeta">
+												Datum konání: 15. 5. 2026
+											</div>
+										</td>
+										<td>Adam Novák</td>
+										<td>1 500 Kč</td>
+									</tr>
+									<tr>
+										<td>#2026-0061</td>
+										<td>14. 2. 2026</td>
+										<td>
+											<div class="myAccount__orderTitle">Individuální trénink</div>
+											<div class="myAccount__orderMeta">
+												Datum konání: 21. 2. 2026
+											</div>
+										</td>
+										<td>Adam Novák</td>
+										<td>800 Kč</td>
+									</tr>
+									<tr>
+										<td>#2026-0045</td>
+										<td>6. 1. 2026</td>
+										<td>
+											<div class="myAccount__orderTitle">
+												Tréninkový dres SHS Hockey
+											</div>
+											<div class="myAccount__orderMeta">Velikost: 140</div>
+										</td>
+										<td>Adam Novák</td>
+										<td>950 Kč</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content myAccount__modal">
+						<div class="modal-header">
+							<h2 class="modal-title h4" id="editProfileModalLabel">
+								Upravit osobní údaje
+							</h2>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+						</div>
+						<form action="#" method="post">
+							<div class="modal-body">
+								<div class="mb-4">
+									<label class="form-label" for="accountFirstName">Jméno</label>
+									<input class="form-control" type="text" id="accountFirstName" name="firstName" value="David" required />
+								</div>
+								<div class="mb-4">
+									<label class="form-label" for="accountLastName">Příjmení</label>
+									<input class="form-control" type="text" id="accountLastName" name="lastName" value="Novák" required />
+								</div>
+								<div class="mb-4">
+									<label class="form-label" for="accountEmail">E-mail</label>
+									<input class="form-control" type="email" id="accountEmail" name="email" value="david.novak@email.cz" required />
+								</div>
+								<div>
+									<label class="form-label" for="accountPhone">Telefon</label>
+									<input class="form-control" type="tel" id="accountPhone" name="phone" value="+420 777 123 456" required />
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="button-secondary button-lg" data-bs-dismiss="modal">
+									Zrušit
+								</button>
+								<button type="submit" class="button-primary button-lg">
+									Uložit změny
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal fade" id="addPlayerModal" tabindex="-1" aria-labelledby="addPlayerModalLabel" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content myAccount__modal">
+						<div class="modal-header">
+							<h2 class="modal-title h4" id="addPlayerModalLabel">Přidat hráče</h2>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+						</div>
+						<form action="#" method="post">
+							<div class="modal-body">
+								<div class="row gy-4">
+									<div class="col-sm-6">
+										<label class="form-label" for="playerFirstName">Jméno</label>
+										<input class="form-control" type="text" id="playerFirstName" name="firstName" placeholder="Vyplňte" required />
+									</div>
+									<div class="col-sm-6">
+										<label class="form-label" for="playerLastName">Příjmení</label>
+										<input class="form-control" type="text" id="playerLastName" name="lastName" placeholder="Vyplňte" required />
+									</div>
+									<div class="col-12">
+										<label class="form-label" for="playerClub">Klub</label>
+										<input class="form-control" type="text" id="playerClub" name="club" placeholder="Vyplňte" required />
+									</div>
+									<div class="col-12">
+										<label class="form-label" for="playerBirthDate">
+											Datum narození
+										</label>
+										<input class="form-control" type="date" id="playerBirthDate" name="birthDate" required />
+									</div>
+									<div class="col-12">
+										<label class="form-label" for="playerPosition">Pozice</label>
+										<select class="js-select" id="playerPosition" name="position" required>
+											<option value="" selected disabled>Vyberte pozici</option>
+											<option value="forward">Útočník</option>
+											<option value="defender">Obránce</option>
+											<option value="goalkeeper">Brankář</option>
+										</select>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="button-secondary button-lg" data-bs-dismiss="modal">
+									Zrušit
+								</button>
+								<button type="submit" class="button-primary button-lg">
+									Přidat hráče
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal fade" id="removePlayerModal" tabindex="-1" aria-labelledby="removePlayerModalLabel" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content myAccount__modal">
+						<div class="modal-header">
+							<h2 class="modal-title h4" id="removePlayerModalLabel">Smazat hráče</h2>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+						</div>
+						<form action="#" method="post">
+							<div class="modal-body">
+								<p>
+									Opravdu chcete odstranit hráče
+									<strong class="js-remove-player-name"></strong>?
+								</p>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="button-secondary button-lg" data-bs-dismiss="modal">
+									Zrušit
+								</button>
+								<button type="submit" class="button-primary button-lg">
+									Smazat hráče
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer-projects">
+				<div class="container">
+					<div class="footer-projects__inner">
+						<div class="footer-projects__item">
+							<img src="images/content/logo-1.png" loading="lazy" alt="logo" />
+						</div>
+						<div class="footer-projects__item">
+							<img src="images/content/logo-2.png" loading="lazy" alt="logo" />
+						</div>
+						<div class="footer-projects__item">
+							<img src="images/content/logo-3.png" loading="lazy" alt="logo" />
+						</div>
+						<div class="footer-projects__item">
+							<img src="images/content/logo-4.png" loading="lazy" alt="logo" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+		<footer class="footer">
+			<div class="container">
+				<div class="d-flex gap-6 align-items-center justify-content-between flex-wrap py-6 border-top-1 flex-md-row flex-column">
+					<h6 class="h3">Kontakt</h6>
+					<div class="d-flex gap-xxl-16 gap-xl-12 gap-md-8 gap-4 align-items-md-center flex-wrap flex-md-row flex-column">
+						<div class="d-flex gap-4 align-items-center">
+							<img class="object-fit-cover" width="56" height="56" src="images/content/footer-contact.png" loading="lazy" alt="contact" />
+							<div class="text-gray-800">
+								<div class="h6">Mgr. Luboš Voříšek</div>
+								<div class="text-sm">Manažer projektu</div>
+							</div>
+						</div>
+						<a href="tel:+420606332012" class="d-flex hover-outline gap-4 align-items-center text-primary fw-bold">
+							<div class="bg-white p-4">
+								<img class="object-fit-contain" width="24" height="24" src="images/ico/tel.svg" loading="lazy" alt="tel" />
+							</div>
+							<div class="text-xl">+420 606 332 012</div>
+						</a>
+						<a href="mailto:vorisek19@gmail.com" class="d-flex hover-outline gap-4 align-items-center text-primary fw-bold">
+							<div class="bg-white p-4">
+								<img class="object-fit-contain" width="24" height="24" src="images/ico/email.svg" loading="lazy" alt="tel" />
+							</div>
+							<div class="text-xl">vorisek19@gmail.com</div>
+						</a>
+					</div>
+				</div>
+				<div class="footer__inner">
+					<div class="d-flex gap-lg-12 gap-6 align-items-center flex-lg-row flex-column">
+						<a href="/" class="footer__logo">
+							<img src="images/content/logo.png" loading="lazy" alt="logo" />
+						</a>
+						<p class="text-sm">
+							© 2025 SHS Hockey &
+							<a class="hover-outline" href="https://esportsmedia.cz/" target="_blank">
+								eSports.cz, s.r.o.
+							</a>
+						</p>
+					</div>
+					<div class="d-flex gap-lg-9 gap-4 align-items-center flex-lg-row flex-column mt-lg-0 mt-4">
+						<div class="d-flex gap-6 align-items-center flex-wrap">
+							<a class="text-sm hover-outline" href="javascript:void(0);" data-cc="c-settings" aria-haspopup="dialog">
+								Cookies
+							</a>
+							<a href="#" class="text-sm hover-outline"> Ochrana osobních údajů </a>
+						</div>
+						<div class="d-flex align-items-center gap-4">
+							<a class="footer-social" href="#">
+								<img src="images/ico/fb.svg" loading="lazy" alt="social" />
+							</a>
+							<a class="footer-social" href="#">
+								<img src="images/ico/insta.svg" loading="lazy" alt="social" />
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</div>
+	<script defer src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+	<script defer src="js/cookie-consent-config.js"></script>
+	<script defer src="js/cookie-consent.js"></script>
+	<script defer src="js/scripts.js"></script>
+</body>
+
+</html>
