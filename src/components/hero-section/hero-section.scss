@@ -1,28 +1,40 @@
 .hero-section {
-  margin-bottom: 60px;
-  @include media-breakpoint-down(lg) {
-    margin-bottom: 40px;
-  }
   &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  &__content {
     position: relative;
+    z-index: 1;
     padding-top: 60px;
+
     @include media-breakpoint-down(lg) {
       padding-top: 48px;
     }
-    &::before {
-      content: "";
-      position: absolute;
-      top: 1rem;
-      right: clamp(-5.5rem, -5vw, -1.5rem);
-      width: clamp(520px, 65vw, 64.25rem);
-      aspect-ratio: 966 / 535;
-      background: url("../images/content/hero-bg.png") no-repeat right center /
-        contain;
-      @include media-breakpoint-down(lg) {
-        display: none;
-      }
+  }
+
+  &__image {
+    display: block;
+    width: clamp(520px, 65vw, 64.25rem);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 966 / 535;
+    object-fit: contain;
+    justify-self: end;
+    align-self: start;
+    margin-top: 1rem;
+    margin-right: clamp(-5.5rem, -5vw, -1.5rem);
+
+    @include media-breakpoint-down(lg) {
+      display: none;
     }
   }
+
   .postCard::before {
     backdrop-filter: grayscale(100%);
     -webkit-backdrop-filter: grayscale(100%);
